@@ -6,7 +6,27 @@
 
 ## Are the Campaigns Working?
 
-Build an agent that tells a marketing agency where to spend its clients’ remaining campaign budgets.
+# Marketing Analytics Dashboard
+
+🚀 **Live Dashboard:** [Click Here to Open]https://marketing-analytics-dashboard-yi3g.onrender.com
+
+An interactive marketing analytics dashboard built using Python and Flask.
+
+## Features
+- Interactive marketing analytics
+- Data visualization and insights
+- Campaign performance analysis
+- Downloadable client reports
+- User-friendly dashboard interface
+
+## Technologies Used
+- Python
+- Flask
+- Pandas
+- NumPy
+- Plotly
+- Scikit-learn
+- MatplotlibBuild an agent that tells a marketing agency where to spend its clients’ remaining campaign budgets.
 
 Across 30 client campaigns, decide which ads to fund, where to run them, and how much to spend. Use each client’s goal, the metric they need to protect, and the evidence available at the decision date.
 
