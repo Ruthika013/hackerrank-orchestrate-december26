@@ -1,0 +1,7 @@
+﻿# December Orchestrate solution
+
+From the repository root, run `python code/main.py` to write `output.csv` and `python code/evaluation_engine.py` to create `code/evaluation/evaluation.md`. The planner reads SQLite in read-only mode. It funds only eligible placements with settled qualifying outcomes, a measured secondary rate that meets the request limit, and available scope/ad caps. The output includes report and delivery citations. Completed comparison designs are summarized when both arms appear in eligible case deliveries and their design was reported by `as_of`.
+
+The Flask dashboard runs from the repository root with `python app.py` after `python -m pip install -r requirements.txt`. The compatibility launcher `python dashboard/app.py` starts the same root application. It exposes the planner and evaluator as local run controls. Core processing is deterministic and uses no model API.
+
+Limitations: the allocation heuristic ranks historical delivery records, not a causal response curve, and does not write forecasts into the official output. The web forecasting view shows a historical mean only when at least five settled observations exist. Creative fatigue is a descriptive CTR screen in the web app, not proof of fatigue. Creative suggestions in the planner are limited to observed video segments for requests mentioning creative/testing. The evaluator checks structure, case coverage, budget reconciliation, scope eligibility/caps, campaign ad eligibility, and that funded plans cite evidence. It does not replace human review of decision quality.

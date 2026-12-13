@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing portfolio analysis</title>
+  <style>
+    :root{--navy:#18213e;--ink:#26314e;--muted:#747f97;--line:#e7eaf1;--purple:#7056df;--blue:#4e83ed;--green:#16835e;--amber:#a86e1b}
+    *{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:var(--ink);font:14px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+    .toolbar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:10px;padding:12px max(20px,calc((100% - 1120px)/2));background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .toolbar a,.toolbar button{padding:9px 13px;border:1px solid #e4e7ef;border-radius:9px;background:#fff;color:#5146a6;text-decoration:none;font:600 12px inherit;cursor:pointer}
+    .report{max-width:1120px;margin:30px auto;padding:0 22px 48px}.cover{position:relative;overflow:hidden;padding:34px 38px;border-radius:20px;background:radial-gradient(ellipse at 90% 8%,#8c7aff44,transparent 35%),linear-gradient(115deg,#171d39,#2d3766 75%,#4666a3);color:white;box-shadow:0 20px 45px #19234b2b}
+    .eyebrow{color:#cbc8f4;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.cover h1{max-width:750px;margin:12px 0 8px;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-1.6px}.cover p{max-width:740px;margin:0;color:#d5daeb;font-size:13px}.meta{margin-top:19px;color:#b8c1dd;font-size:11px}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.metric,.section{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 8px 25px #2632520a}.metric{padding:17px}.metric span,.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;margin:8px 0 4px;color:#222c49;font-size:24px;letter-spacing:-.7px}.section{margin-top:16px;padding:21px}.section h2{margin:0;color:#222d49;font-size:16px;letter-spacing:-.3px}.section-intro{margin:5px 0 15px;color:var(--muted);font-size:11px}.summary-note{padding:12px 14px;border:1px solid #e8e3ff;border-radius:10px;background:#f8f6ff;color:#5e5689;font-size:11px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;white-space:nowrap}th{padding:10px;background:#f7f8fb;color:#79839a;text-align:left;text-transform:uppercase;font-size:9px;letter-spacing:.7px}td{padding:9px 10px;border-top:1px solid #eef0f5;color:#48536d;font-size:10px}tbody tr:hover{background:#fbfaff}.money{text-align:right;font-variant-numeric:tabular-nums}.tag{display:inline-block;padding:4px 7px;border-radius:20px;background:#edf8f3;color:var(--green);font-size:9px;font-weight:700}.tag.fail,.tag.missing{background:#fff3e3;color:var(--amber)}.tag.neutral{background:#f0efff;color:#6053bc}.notice{margin-top:12px;color:#7f8799;font-size:10px;line-height:1.55}.footer{margin-top:22px;padding-top:13px;border-top:1px solid var(--line);color:#929aab;font-size:9px}
+    @media(max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.cover{padding:26px 23px}.report{margin-top:18px;padding:0 13px 30px}.section{padding:16px}}
+    @media print{body{background:#fff}.toolbar{display:none}.report{max-width:none;margin:0;padding:0}.cover,.metric,.section{box-shadow:none;break-inside:avoid}.cover{print-color-adjust:exact;-webkit-print-color-adjust:exact}.section{margin-top:12px;padding:15px}.table-wrap{overflow:visible}table{white-space:normal}thead{display:table-header-group}tr{break-inside:avoid}.case-register{font-size:8px}.footer{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="Report actions"><a href="/download/output.csv">Download allocation CSV</a><button type="button" onclick="window.print()">Print / Save as PDF</button></nav>
+  <main class="report">
+    <header class="cover"><div class="eyebrow">Campaign Desk · Portfolio analysis</div><h1>Marketing decisions, grounded in the supplied evidence.</h1><p>This report summarizes the request archive, generated allocation plans, budget totals, and the latest recorded evaluator verdicts. All figures below are derived from local repository files.</p><div class="meta">Generated {{ generated_at }} · Latest request evidence cutoff: {{ summary.latest_as_of or 'Unavailable' }}</div></header>
+    <section class="metrics" aria-label="Portfolio summary">
+      <article class="metric"><span>Client requests</span><strong>{{ summary.requests }}</strong><small>{{ summary.campaigns }} campaigns in the archive</small></article>
+      <article class="metric"><span>Plans generated</span><strong>{{ summary.plans }} / {{ summary.requests }}</strong><small>{% if summary.requests %}{{ '%.1f'|format(100*summary.plans/summary.requests) }}% of requests have a plan{% else %}No request rows available{% endif %}</small></article>
+      <article class="metric"><span>Budget allocated</span><strong>${{ '{:,.2f}'.format(summary.allocated_budget_usd) }}</strong><small>${{ '{:,.2f}'.format(summary.unallocated_budget_usd) }} held back in generated plans</small></article>
+      <article class="metric"><span>Evaluator verdicts</span><strong>{{ summary.evaluation_pass }} pass · {{ summary.evaluation_fail }} fail</strong><small>{{ summary.evaluation_pass + summary.evaluation_fail }} recorded case verdicts</small></article>
+    </section>
+    <section class="section"><h2>Portfolio budget summary</h2><p class="section-intro">Requested budgets come from marketing_requests.csv. Allocated and held-back amounts come from output.csv; requests without a generated plan are counted separately.</p>
+      <div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Requests</th><th>Plans</th><th>Missing plans</th><th class="money">Requested</th><th class="money">Allocated</th><th class="money">Held back</th><th>Latest as of</th></tr></thead><tbody>
+      {% for c in campaigns %}<tr><td><b>{{ c.name }}</b><br><span style="color:#929aab">{{ c.campaign_id }}</span></td><td>{{ c.cases }}</td><td>{{ c.planned_cases }}</td><td>{{ c.missing_plans }}</td><td class="money">${{ '{:,.2f}'.format(c.requested_budget_usd) }}</td><td class="money">${{ '{:,.2f}'.format(c.allocated_budget_usd) }}</td><td class="money">${{ '{:,.2f}'.format(c.unallocated_budget_usd) }}</td><td>{{ c.latest_as_of }}</td></tr>{% else %}<tr><td colspan="8">Campaign request data is unavailable.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    <section class="section"><h2>Evaluation and interpretation</h2><p class="section-intro">Results are copied from the existing evaluation report and usage report.</p>
+      {% if evaluation_available %}<div class="summary-note">The evaluator report records {{ summary.evaluation_pass }} PASS and {{ summary.evaluation_fail }} FAIL verdicts from {{ summary.evaluation_pass + summary.evaluation_fail }} cases. Its documented check is output structure and budget reconciliation. A PASS is not evidence that a campaign outcome is guaranteed or that the plan is causally optimal.</div>{% else %}<div class="summary-note">No evaluator report was available when this report was generated; evaluator counts are shown as zero and should not be treated as a successful run.</div>{% endif %}
+      <p class="notice">The solution uses deterministic local Python and SQLite processing. It does not call an AI model. Historical means, CTR trend screens, and rule-based risk checks are limited to observed records; they are not causal forecasts. Evidence cutoffs are recorded per request.</p>
+    </section>
+    <section class="section"><h2>Request-level audit register</h2><p class="section-intro">One row per request. Allocation and evidence-reference counts are read from the generated output; verdicts are read from evaluation/evaluation.md.</p>
+      <div class="table-wrap"><table class="case-register"><thead><tr><th>Case</th><th>Campaign</th><th>Deadline</th><th>Evidence as of</th><th>Objective</th><th class="money">Requested</th><th class="money">Allocated</th><th class="money">Unallocated</th><th>Placements</th><th>Evidence refs</th><th>Plan</th><th>Evaluator</th></tr></thead><tbody>
+      {% for c in cases %}<tr><td>{{ c.case_id }}</td><td>{{ c.campaign_id }}</td><td>{{ c.decision_deadline }}</td><td>{{ c.as_of }}</td><td>{{ c.objective }}</td><td class="money">${{ '{:,.2f}'.format(c.requested_budget_usd) }}</td><td class="money">${{ '{:,.2f}'.format(c.allocated_budget_usd) }}</td><td class="money">{% if c.unallocated_budget_usd is none %}—{% else %}${{ '{:,.2f}'.format(c.unallocated_budget_usd) }}{% endif %}</td><td>{{ c.allocation_count }}</td><td>{{ c.evidence_reference_count }}</td><td><span class="tag {{ 'missing' if c.plan_status=='Missing' else '' }}">{{ c.plan_status }}</span></td><td><span class="tag {{ 'fail' if c.evaluator_status=='FAIL' else ('neutral' if c.evaluator_status=='Not evaluated' else '') }}">{{ c.evaluator_status }}</span></td></tr>{% else %}<tr><td colspan="12">Request data is unavailable.</td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+    <footer class="footer">Sources: dataset/marketing_requests.csv, campaign briefs, output.csv, and code/evaluation/evaluation.md. Downloaded as a standalone HTML report; use “Print / Save as PDF” for a PDF copy.</footer>
+  </main>
+</body>
+</html>

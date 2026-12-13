@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292522"><title>{{ page_title }} | ORANZA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v='oranza-20261213-v3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/oranza.css', v='oranza-20261213-v3') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/app.js', v='oranza-20261213-v4') }}" defer></script>
+</head>
+<body data-page="{{ current }}" data-case-id="{{ active_case|e }}">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="brand" href="/"><span class="brand-mark">O</span><span class="brand-copy">ORANZA<small>MARKETING INTELLIGENCE STUDIO</small></span></a>
+    <div class="workspace-card"><span class="workspace-avatar">G</span><span><b>Growth team</b><small>December archive</small></span><span class="workspace-caret" aria-hidden="true"></span></div>
+    <a class="new-review" href="/campaigns"><span>+</span> Explore campaigns</a>
+    <nav class="side-nav">
+      {% for slug,title,icon in nav_sections %}
+      <a href="/{{ slug if slug != 'overview' else '' }}" class="nav-link {{ 'active' if current==slug else '' }}"><span class="nav-icon">{{ icon }}</span><span>{{ title }}</span></a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-foot"><span class="status-orb">OK</span><span><b>Evidence connected</b><small>Smarter Campaigns. Better Decisions.</small></span><span class="status-indicator"></span></div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">&#9776;</button>
+      <div class="crumb"><a href="/">Workspace</a><span>/</span><b>{{ page_title }}</b></div>
+      <div class="top-actions">
+        <div class="global-search" id="globalSearchWrap"><span class="search-symbol">&#128269;</span><input id="globalSearch" type="search" placeholder="Find a client, campaign, or request" autocomplete="off" aria-label="Search clients, campaigns, and requests"><kbd>Ctrl K</kbd><div class="search-results" id="searchResults" hidden></div></div>
+        <a class="download-top" href="/download/output.csv" title="Download generated allocation CSV">CSV <span>Output CSV</span></a>
+        <a class="download-top" href="/#clientReportForm" title="Customize and export a client PDF report">PDF <span>Client PDF</span></a>
+        <span class="avatar" aria-label="Growth team">GT</span>
+      </div>
+    </header>
+    <section class="page-wrap">
+      <div class="page-heading">
+        <div><div class="eyebrow">CAMPAIGN OPERATIONS <span class="eyebrow-line"></span></div><h1>{{ page_title|replace(' Dashboard','') }}</h1><p id="pageSubtitle">{{ page_subtitle }}</p></div>
+        <div class="heading-actions">
+          {% if active_case %}<div class="case-context"><span class="context-dot"></span><span>Reviewing <b>{{ active_case }}</b></span><button id="clearCase" title="Clear selected case" aria-label="Clear selected case">Clear</button></div>{% endif %}
+          {% if current=='planner' %}<button class="btn btn-primary btn-sm" data-run="planner">Run planner <span>→</span></button>{% endif %}
+          {% if current=='evaluation' %}<button class="btn btn-primary btn-sm" data-run="evaluator">Run evaluation <span>→</span></button>{% endif %}
+        </div>
+      </div>
+      <div id="toastArea" class="toast-area" aria-live="polite"></div>
+      <div id="pageContent" class="content-stack"><div class="loading-card"><span class="spinner-border spinner-border-sm"></span> Loading campaign records…</div></div>
+      <footer class="page-footer"><span>Marketing archive · December 2026</span><span><i class="footer-dot"></i> Connected to supplied evidence</span></footer>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # HackerRank Orchestrate - December 2026
 
+## ORANZA — Marketing Intelligence Studio
+
+**Smarter Campaigns. Better Decisions.** The Flask application presents the project through five main sections: Overview, Campaigns & Ads, Performance, Cases & Validation, and Learn My Project. See [PROJECT_GUIDE.md](./PROJECT_GUIDE.md) for a beginner-friendly explanation of the actual implementation.
+
 ## Are the Campaigns Working?
 
 Build an agent that tells a marketing agency where to spend its clients’ remaining campaign budgets.
@@ -63,6 +67,21 @@ The supplied performance figures are synthetic. Each request is a separate clien
 See the [problem statement](problem_statement.md#input) for how to use the request fields and reporting cutoff.
 
 ---
+
+## Flask web application
+
+Install the web dependencies and launch from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open `http://127.0.0.1:5000`. The interface reads the supplied requests, generated `output.csv`, campaign briefs and SQLite reports. Its planner and evaluator controls run `python code/main.py` and `python code/evaluation_engine.py` locally. Search and pagination use the scored request file; evidence pages show source IDs. The fatigue page shows a descriptive CTR trend only. Forecast values are shown only with five settled observations; neither feature is presented as an AI or causal model.
+
+For compatibility with the previous dashboard path, `python dashboard/app.py` launches the same root Flask application; it does not contain a separate implementation.
+
+The sidebar has five sections. Overview includes an **Export client report** form. Select a client name, campaign, optional request-date range, and report sections to download a dynamically generated, multi-page PDF. The report uses real allocation, performance, experiment, video, and validation records, and provides a Print / Save as PDF version as a browser-independent option. Filtered and complete allocation CSV downloads are also available. The standalone HTML audit report remains at `/download/analysis-report.html`. See [`code/README.md`](./code/README.md) for planner and evaluator details.
 
 ## Output
 
